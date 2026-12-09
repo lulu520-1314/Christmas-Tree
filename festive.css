@@ -1,0 +1,365 @@
+/* 拾光圣诞 · 节日氛围层样式。配色、圆角与字体沿用 christmas.css 的暖金 / 松绿体系。 */
+
+/* 左下角：点亮进度与灯效、音效开关 */
+.festive-ui{
+ position:absolute;left:40px;top:104px;bottom:auto;z-index:3;display:flex;align-items:center;gap:10px;
+ max-width:calc(100vw - 80px);padding:7px 9px 7px 14px;
+ background:#0d1e16ed;border:1px solid #82785165;border-radius:999px;backdrop-filter:blur(14px);
+ color:#e9e6d9;font-size:13px;opacity:0;transition:opacity .6s ease,padding .25s ease,gap .25s ease,border-radius .25s ease;
+}
+.festive-ui.is-ready{opacity:1}
+.festive-spark{color:#f4daa3;font-size:15px;line-height:1;animation:festive-spark 2.6s ease-in-out infinite}
+/* 原作者署名由 app.bundle.js 写进 #creator-credit，这里保留节点但不显示 */
+#creator-credit{display:none!important}
+
+/* 顶栏「设置」按钮，和全屏欣赏保持同样的安静样式 */
+/* 顶栏的「开启手势」：金色胶囊，和手机上那排按钮区分开 */
+#start{
+ min-height:38px;padding:9px 18px;border-radius:999px;background:linear-gradient(180deg,#f4daa3,#dfc18b);
+ border:1px solid #f7e7bb;color:#14251c;font-size:14px;font-weight:600;letter-spacing:1px;
+}
+#start:hover{background:linear-gradient(180deg,#fbeac0,#e8cf9f);color:#0f1d16}
+body:has(#stop:not(:disabled)) #start{display:none}
+
+/* 页脚：灯光开关 */
+#light-toggle{min-height:30px;padding:6px 12px;border-radius:999px;font-size:11px;letter-spacing:1px;border:1px solid #82785165;background:transparent}
+#light-toggle[aria-pressed=false]{color:#9aa79a;border-color:#77856644}
+
+/* 画面设置里的画质下拉 */
+#settings-drawer select{font-size:12px;padding:6px 8px;margin-top:4px;width:100%}
+
+/* 左下展示区：频谱 + 祝福便签墙 */
+.stage-left{position:fixed;left:40px;top:238px;width:420px;z-index:2;pointer-events:none}
+.spectrum{display:block;width:100%;height:58px;opacity:.9}
+.blessing-wall{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;max-width:420px}
+.blessing-note{
+ display:inline-flex;flex-direction:column;gap:2px;max-width:200px;padding:7px 11px;border-radius:10px;
+ background:#0e1f17cc;border:1px solid #82785155;backdrop-filter:blur(8px);
+ opacity:0;transform:translateY(6px) scale(.96);
+ transition:opacity .32s ease,transform .32s ease;
+}
+.blessing-note.is-in{opacity:1;transform:none}
+.blessing-note small{font-size:9px;letter-spacing:2px;color:#c8b587}
+.blessing-note b{font-size:11px;font-weight:400;line-height:1.6;color:#e9e2cf}
+
+.media-hint-tight{margin:8px 0 6px}
+
+/* 左下角署名 */
+.author-mark{
+ position:fixed;left:40px;bottom:16px;z-index:4;
+ font-family:Georgia,"Songti SC",SimSun,serif;font-size:13px;letter-spacing:1.5px;
+ color:#f4e2b4;opacity:.82;user-select:none;pointer-events:none;
+ text-shadow:0 1px 12px #05120d,0 0 4px #05120d;
+}
+
+/* 全屏欣赏：放到左侧、胶囊下方；右上只留「定制」 */
+#fullscreen{
+ position:fixed;left:40px;top:164px;min-height:36px;padding:8px 16px;border-radius:999px;
+ background:#0d1e16d9;border:1px solid #82785165;color:#eadab6;font-size:14px;letter-spacing:1px;
+}
+#fullscreen:hover{border-color:#d9b972;background:#bca16422;color:#f3d79b}
+.music-toggle{
+ width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;display:grid;place-items:center;
+ border:1px solid #c5a66e88;background:#0d1e16d9;color:#f3d79b;font-size:13px;line-height:1;
+}
+.music-toggle:hover{border-color:#e6c684;background:#bca16426;color:#fff0c9}
+.music-toggle.is-playing{border-color:#dfc18b;background:#bca16433;color:#ffe9b0}
+#media-toggle{min-height:38px;padding:9px 18px;border-radius:999px;background:#0d1e16d9;border:1px solid #82785165;color:#eadab6;font-size:14px;letter-spacing:1px}
+#media-toggle:hover{border-color:#d9b972;background:#bca16422;color:#f3d79b}
+#media-toggle[aria-expanded=true]{border-color:#c5a66e;color:#f2d598}
+
+/* 设置栏：右侧抽屉，照片与音乐都收在这里，主画面保持干净 */
+.media-scrim{position:fixed;inset:0;z-index:38;background:#02100a8c;backdrop-filter:blur(3px);opacity:0;transition:opacity .3s ease}
+.media-scrim.is-open{opacity:1}
+.media-drawer{
+ position:fixed;top:0;right:0;bottom:0;z-index:39;display:flex;flex-direction:column;
+ width:min(380px,95vw);color:#e9e2cd;
+ background:linear-gradient(180deg,#0d1f17fa 0%,#08150ffa 100%);
+ border-left:1px solid #8a7a4a55;box-shadow:-28px 0 70px #0009;backdrop-filter:blur(18px);
+ transform:translateX(102%);opacity:0;pointer-events:none;
+ transition:transform .34s cubic-bezier(.22,.7,.3,1),opacity .28s ease;
+}
+.media-drawer.is-open{transform:none;opacity:1;pointer-events:auto}
+.media-head{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:22px 22px 14px;border-bottom:1px solid #77856633;
+}
+.media-head strong{font-family:Georgia,"Songti SC",SimSun,serif;font-size:19px;font-weight:400;letter-spacing:6px;color:#f3d79b}
+.media-close{
+ width:34px;height:34px;padding:0;border-radius:50%;border:1px solid #82785165;background:transparent;
+ color:#d9cba9;font-size:20px;line-height:1;
+}
+.media-close:hover{border-color:#d9b972;color:#f6e0ad;background:#bca16422}
+.media-body{flex:1;overflow-y:auto;padding:6px 22px 28px;scrollbar-width:thin;overscroll-behavior:contain}
+.media-section{padding:18px 0;border-bottom:1px solid #77856626}
+.media-section:last-child{border-bottom:0}
+.media-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.media-section-head h2{
+ margin:0;font-family:Georgia,"Songti SC",SimSun,serif;font-size:16px;font-weight:400;
+ letter-spacing:4px;color:#efd19a;
+}
+.media-count{font-size:11px;color:#9fae99;font-variant-numeric:tabular-nums}
+.media-link{
+ padding:0;border:0;background:transparent;color:#dcbf85;font-size:12px;letter-spacing:1px;
+ border-bottom:1px solid #dcbf8555;border-radius:0;
+}
+.media-link:hover{color:#f7e3b4;border-bottom-color:#f7e3b4;background:transparent}
+.media-actions{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.media-drawer .upload-button{padding:9px 15px;border-radius:6px;font-size:13px;line-height:1.2}
+.media-drawer #media-photo-clear{
+ min-height:36px;padding:8px 14px;border-radius:6px;font-size:13px;
+ border:1px solid #82785165;background:transparent;color:#cbbf9f;
+}
+.media-drawer #media-photo-clear:hover:not(:disabled){border-color:#d9b972;color:#f3d79b;background:#bca16418}
+.media-drawer #media-photo-clear.is-armed{border-color:#d98b72;color:#ffcdb9;background:#d98b7222}
+#photo-status{max-width:none;margin:0 0 8px;font-size:11px;line-height:1.75;color:#9fae99}
+#photo-shortcuts{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+#photo-shortcuts button{
+ width:46px;height:46px;padding:0;border:1px solid #7c805566;border-radius:7px;
+ overflow:hidden;background:#0a1a12;
+}
+#photo-shortcuts button:hover{border-color:#d9b972}
+#photo-shortcuts img{display:block;width:100%;height:100%;object-fit:cover}
+.media-list{display:grid;gap:4px}
+.media-row{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;
+ padding:7px 9px;border-radius:7px;background:#0e2119b3;border:1px solid #77856626;
+}
+.media-row--plain{grid-template-columns:minmax(0,1fr) auto}
+.media-name-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.media-name{display:flex;align-items:center;gap:8px;min-width:0;font-size:12px;line-height:1.5;color:#d7d2bc}
+#media-audio-list .media-name{cursor:pointer}
+#media-audio-list .media-name:hover{color:#f3d79b}
+.media-badge{
+ padding:2px 7px;border-radius:999px;font-size:10px;letter-spacing:1px;
+ color:#d9b972;border:1px solid #c5a66e66;background:#bca16418;
+}
+.media-remove{
+ min-height:28px;padding:4px 9px;border-radius:5px;font-size:11px;letter-spacing:1px;
+ border:1px solid #82785155;background:transparent;color:#b9ae93;
+}
+.media-remove:hover{border-color:#d98b72;color:#ffcdb9;background:#d98b7218}
+.media-play{
+ width:30px;height:30px;padding:0;border-radius:50%;font-size:11px;line-height:1;
+ border:1px solid #c5a66e77;background:#bca1641f;color:#f3d79b;
+}
+.media-play:hover{border-color:#e6c684;background:#bca16433}
+.media-play.is-playing{background:#dfc18b;border-color:#f4daa3;color:#14251c}
+.media-empty{margin:2px 0 10px;font-size:12px;color:#8d9b8c}
+.media-transport{display:flex;justify-content:flex-end;margin:-4px 0 10px}
+.media-transport .media-link{font-size:11px}
+.media-volume{
+ display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:11px;letter-spacing:1px;color:#9fae99;
+}
+.media-volume input{flex:1;min-width:0}
+.media-hint{margin:12px 0 0;font-size:11px;line-height:1.75;color:#8b9a89}
+#media-audio-el{display:none}
+
+/* 手机：设置栏铺满宽度 */
+@media(max-width:760px){
+ .media-drawer{width:100%;border-left:0}
+ .media-head{padding:18px 18px 12px}
+ .media-body{padding:4px 18px 26px}
+ .top-actions{gap:12px}
+ .top-actions{gap:8px}
+ .brand{gap:6px}
+ .brand>.brand-word{font-size:14px;letter-spacing:0;white-space:nowrap}
+ .brand>.brand-mark{font-size:13px}
+ .top-actions{gap:6px}
+ #media-toggle{
+  min-height:30px;padding:5px 10px;font-size:11px;letter-spacing:0;white-space:nowrap;
+ }
+ #fullscreen{position:fixed;left:16px;top:62px;min-height:32px;padding:6px 12px;font-size:12px;letter-spacing:0}
+ #start{min-height:30px;padding:5px 8px;font-size:11px;letter-spacing:0;white-space:nowrap}
+ .author-mark{left:16px;bottom:12px;font-size:12px;opacity:.78}
+ .stage-left{display:none}
+ .music-toggle{width:30px;height:30px;min-height:30px;font-size:11px}
+}
+
+/* 全屏时也允许打开设置（原版会把界面藏起来，这里只保留抽屉本身） */
+html:fullscreen .media-scrim,html:fullscreen .media-drawer{z-index:60}
+
+@keyframes festive-spark{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+
+@media(prefers-reduced-motion:reduce){
+ .media-scrim,.media-drawer{transition:none}
+ .festive-spark{animation:none}
+}
+.festive-progress{
+ font-family:Georgia,"Songti SC",SimSun,serif;font-size:14px;letter-spacing:1px;color:#f3d79b;
+ white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.festive-hint{color:#a3b0a2;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.festive-ui .festive-icon{
+ min-height:30px;padding:5px 11px;border:1px solid #75674466;border-radius:999px;
+ background:transparent;color:#eadab6;font-size:13px;line-height:1.2;letter-spacing:.5px;
+ transition:border-color .18s ease,background-color .18s ease,color .18s ease,opacity .18s ease;
+}
+.festive-ui .festive-icon:hover{border-color:#d9b972;background:#bca16422;color:#f3d79b}
+.festive-ui .festive-icon.is-off{opacity:.45;text-decoration:line-through}
+
+/* 祝福提示：出现在树脚下方的文案上方 */
+.festive-toast{
+ position:absolute;left:50%;bottom:272px;z-index:3;display:grid;justify-items:center;gap:9px;
+ width:max-content;max-width:min(86vw,620px);padding:16px 34px;text-align:center;border-radius:18px;
+ background:radial-gradient(ellipse at center,#0d1e16f5 0%,#0d1e16d9 45%,#0d1e1600 74%);
+ opacity:0;pointer-events:none;transform:translate(-50%,14px);
+ transition:opacity .45s ease,transform .45s ease;
+}
+.festive-toast.is-visible{opacity:1;transform:translate(-50%,0)}
+.festive-toast small{font-size:10px;letter-spacing:3px;color:#b4a26f}
+.festive-toast span{
+ font-family:Georgia,"Songti SC",SimSun,serif;font-size:19px;letter-spacing:3px;line-height:1.6;
+ color:#f6e6c2;text-shadow:0 2px 18px #05120d,0 0 30px #e4ba6855;
+}
+.festive-toast.is-grand span{font-size:24px;color:#ffe9b0}
+
+/* 悬停标签：跟随指针 */
+.festive-tooltip{
+ position:fixed;left:0;top:0;z-index:30;pointer-events:none;padding:6px 12px;border-radius:999px;
+ background:#0b1914ee;border:1px solid #c5a66e80;color:#f4dfb8;font-size:12px;letter-spacing:.5px;white-space:nowrap;
+ box-shadow:0 6px 22px #0008;opacity:0;transition:opacity .18s ease;
+}
+.festive-tooltip.is-visible{opacity:1}
+
+/* 全屏欣赏与查看照片时，与原版界面一起隐去 */
+html:fullscreen .festive-ui,html:fullscreen .festive-toast,
+body:has(#photo-dialog[open]) .festive-ui,
+body:has(#photo-dialog[open]) .festive-toast,
+body:has(#photo-dialog[open]) .festive-tooltip{opacity:0!important;pointer-events:none}
+
+/* 手机：收起提示文字，整体上移避开形态切换栏 */
+@media(max-width:760px){
+ .festive-ui{left:16px;top:auto;bottom:152px;gap:6px;padding:5px 6px 5px 11px;max-width:calc(100vw - 32px)}
+ .festive-hint{display:none}
+ .festive-progress{font-size:12px}
+ .festive-ui .festive-icon{min-height:30px;padding:5px 8px;font-size:12px;letter-spacing:0;white-space:nowrap}
+ .festive-ui .festive-lightup{padding:5px 9px;letter-spacing:.5px}
+ .festive-ui .festive-mode{padding:5px 8px}
+ .festive-toast{bottom:auto;top:44%;max-width:88vw;padding:12px 18px}
+ .festive-toast span{font-size:17px;letter-spacing:2px}
+ .festive-toast.is-grand span{font-size:20px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ .festive-ui,.festive-toast,.festive-tooltip,.festive-ui .festive-icon{transition:none}
+ .festive-spark{animation:none}
+}
+
+/* 顶部品牌：英文艺术字，金色渐变 + 极淡外发光（覆盖 christmas.css 的 .brand>span 规则） */
+.brand>.brand-mark{font-size:22px;line-height:1;letter-spacing:0;color:#e6c584;transform:translateY(-1px)}
+.brand>.brand-word{
+ display:inline-block;font-family:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman","Songti SC",serif;
+ font-size:30px;font-weight:500;line-height:1.15;letter-spacing:.08em;
+ background:linear-gradient(100deg,#f7e4b5 0%,#d8b271 42%,#fdf4da 68%,#cfa864 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 2px 18px rgba(228,190,120,.28));
+}
+.brand .brand-word em{font-style:italic;letter-spacing:.1em}
+
+/* 原版会在切换形态时往这个元素写「点击照片球」，元素保留但不上屏 */
+#photo-pick-hint{display:none!important}
+
+/* 场景说明：原版英文小标题不再显示，只留中文，留白重新对齐 */
+#shape-label{display:none}
+.scene-caption{bottom:24px}
+body:has(.shape-dock.is-collapsed) .scene-caption{display:none}
+.scene-caption>strong{
+ color:#f6e6c2;padding:4px 18px;border-radius:999px;
+ background:none;text-shadow:0 2px 10px #05120d,0 0 18px #05120d,0 0 34px #05120d,0 1px 2px #05120d;
+}
+.scene-caption>strong{margin-top:0;padding-top:2px}
+
+/* 底部形态栏：折叠键（右侧竖分隔 + 小圆角按钮）与折叠态 */
+.shape-dock{transition:padding .28s ease,gap .28s ease,border-radius .28s ease}
+.shape-dock>button:not(.dock-toggle){max-width:240px;transition:opacity .18s ease,max-width .28s ease,min-width .28s ease,padding .28s ease}
+.shape-dock .dock-toggle{
+ position:relative;display:flex;align-items:center;justify-content:center;align-self:center;
+ flex:0 0 auto;width:30px;height:30px;min-width:0;min-height:0;margin:0 0 0 4px;padding:0;
+ border:1px solid #75674455;border-radius:8px;background:transparent;color:#d9b972;
+ font-size:15px;line-height:1;letter-spacing:0;
+ transition:color .18s ease,border-color .18s ease,background-color .18s ease;
+}
+.shape-dock .dock-toggle::before{
+ content:"";position:absolute;left:-5px;top:50%;width:1px;height:24px;transform:translateY(-50%);
+ background:linear-gradient(180deg,#8a7a4a00,#8a7a4a66 25%,#8a7a4a66 75%,#8a7a4a00);
+}
+.shape-dock .dock-toggle:hover{color:#fff0c9;border-color:#d9b972;background:#bca16426}
+.shape-dock.is-collapsed{gap:0;padding:5px 6px;border-radius:10px}
+.shape-dock.is-collapsed>button:not(.dock-toggle){
+ opacity:0;flex:0 0 0;width:0;min-width:0;max-width:0;height:0;min-height:0;padding:0;border-width:0;
+ overflow:hidden;white-space:nowrap;pointer-events:none;
+}
+.shape-dock.is-collapsed .dock-toggle{margin:0;width:28px;height:28px;border-radius:9px}
+
+/* 左下角：点亮按钮是胶囊里唯一的高亮实底按钮，与「灯效 · 自动」描边按钮区分开 */
+.festive-ui .festive-lightup{
+ border:1px solid #f7e7bb;background:linear-gradient(180deg,#f4daa3 0%,#dfc18b 100%);
+ color:#14251c;font-weight:600;letter-spacing:1px;box-shadow:0 2px 10px #d9b97233;
+}
+.festive-ui .festive-lightup:hover{border-color:#fff6dc;background:linear-gradient(180deg,#fbeac0 0%,#e8cf9f 100%);color:#0f1d16}
+.festive-ui .festive-hint{flex:0 1 auto;min-width:0}
+
+/* 设置抽屉：祝福语编辑 */
+.media-blessings{display:grid;gap:10px;margin:2px 0 0}
+.blessing-group{display:grid;gap:7px}
+.blessing-group+.blessing-group{padding-top:12px;border-top:1px solid #7785661f}
+.blessing-kind{font-size:11px;letter-spacing:2px;color:#c8b587}
+.blessing-input{
+ width:100%;padding:7px 9px;border-radius:6px;border:1px solid #77856644;background:#0b1a13;
+ color:#e6dcc4;font-size:12px;font-family:inherit;line-height:1.4;
+ transition:border-color .18s ease,box-shadow .18s ease;
+}
+.blessing-input::placeholder{color:#6f7f70}
+.blessing-input:hover{border-color:#77856688}
+.blessing-input:focus{outline:none;border-color:#d9b972;box-shadow:0 0 0 3px #d9b97222}
+.blessing-row{display:grid;gap:6px}
+.blessing-row+.blessing-row{margin-top:6px}
+
+/* 手机：品牌、折叠键、点亮按钮一起缩小，胶囊不溢出 */
+@media(max-width:760px){
+ .brand>.brand-word{font-size:20px;letter-spacing:.06em}
+ .brand>.brand-mark{font-size:15px}
+ .scene-caption{bottom:168px}
+ .shape-dock{gap:4px;padding:5px}
+ .shape-dock .dock-toggle{width:26px;height:26px;margin-left:3px;font-size:13px}
+ .shape-dock .dock-toggle::before{left:-4px;height:20px}
+ .shape-dock.is-collapsed{padding:4px 5px}
+ .shape-dock.is-collapsed .dock-toggle{width:24px;height:24px}
+ .festive-ui .festive-lightup{font-size:12px;padding:5px 9px;min-height:30px;letter-spacing:.5px}
+ .festive-ui .festive-hint{flex:0 1 0;min-width:0}
+ .blessing-input{font-size:12px;padding:7px 8px}
+}
+
+/* 形态栏：图标与文字贴近，按钮上下留白略收，四个按钮等高且整体居中 */
+.shape-dock>button:not(.dock-toggle){padding:6px 10px 7px;line-height:1}
+.shape-dock>button>span{display:block;margin-bottom:1px;line-height:1}
+
+/* 音乐播放进度：细长条 + 金色已播部分，上下留白 10px */
+.media-progress{
+ width:100%;height:4px;margin:10px 0;padding:0;border:0;border-radius:999px;
+ background:#7785664d;accent-color:#dfc18b;cursor:pointer;
+}
+.media-progress:hover{accent-color:#f3d79b}
+.media-progress:disabled{opacity:.4;cursor:default}
+
+/* 左下角氛围栏的折叠键：与旁边图标按钮同高，金色圆角箭头 */
+#festive-ui button.festive-toggle{
+ display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+ width:30px;height:30px;min-width:0;min-height:0;padding:0;
+ border:1px solid #75674455;border-radius:999px;background:transparent;color:#d9b972;
+ font-size:15px;line-height:1;letter-spacing:0;
+ transition:color .18s ease,border-color .18s ease,background-color .18s ease;
+}
+#festive-ui button.festive-toggle:hover{color:#fff0c9;border-color:#d9b972;background:#bca16426}
+
+/* 氛围栏收起：只留折叠键，胶囊收成一个小圆角按钮 */
+#festive-ui.is-collapsed{gap:0;padding:5px;border-radius:999px}
+#festive-ui.is-collapsed>*:not(.festive-toggle){display:none}
+
+/* 手机：形态栏按钮均分宽度，折叠键与氛围栏一起缩小 */
+@media(max-width:760px){
+ .shape-dock>button:not(.dock-toggle){flex:1 1 0;min-width:0;padding:5px 1px 6px}
+ #festive-ui.is-collapsed{padding:4px}
+ #festive-ui button.festive-toggle{width:28px;height:28px;font-size:14px}
+}

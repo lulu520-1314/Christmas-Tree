@@ -1,0 +1,24 @@
+{
+  "theme": "classic",
+  "defaultShape": "tree",
+  "lighting": {
+    "photoCount": 9,
+    "greenery": "lush"
+  },
+  "photos": [],
+  "festive": {
+    "enabled": true,
+    "sound": true,
+    "lightPalette": "warm",
+    "lightDensity": 1,
+    "hint": "轻点挂饰，点亮祝福",
+    "blessings": {
+      "snowflake": ["愿你被这个世界温柔以待", "平安喜乐，得偿所愿", "初雪已至，好事将近"],
+      "candy": ["日子很甜，好运连连", "把烦恼嚼碎，咽下去都是糖", "愿你眼里有光，心里有糖"],
+      "star": ["你是自己的星星，无需借谁的光", "所愿皆成真，所行皆坦途", "今晚的星光，只为你而亮"],
+      "card": ["愿这张卡片，替我抱抱你", "圣诞快乐，也愿你被人惦记", "把今年的温柔，都寄给你", "愿你拆开的每个愿望，都不会落空"]
+    },
+    "finale": "圣诞快乐！愿所有美好，都如约而至"
+  },
+  "configVersion": "1796788285904"
+}
