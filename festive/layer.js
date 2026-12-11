@@ -64,7 +64,7 @@ export function createLayer(host, config, ui, gate) {
   let showStartAt = 0;
   // 原版的曝光值，扫亮时先压暗再恢复
   const baseExposure = renderer.toneMappingExposure || 0.85;
-  // 投影补偿：投影仪黑位发灰，开启后整体提亮一档，并压深页面底色（底色规则见 festive.css）
+  // 投影模式：投影仪黑位发灰，开启后整体提亮一档，并压深页面底色（底色规则见 festive.css）
   const PROJECTION_GAIN = 1.3;
   let exposureGain = 1;
 
@@ -74,7 +74,7 @@ export function createLayer(host, config, ui, gate) {
     document.documentElement.classList.toggle('is-projection', exposureGain > 1);
   }
 
-  /** 投影补偿开关。默认关闭，记在本机，不影响平时的观感。 */
+  /** 投影模式开关。默认关闭，记在本机，不影响平时的观感。 */
   function setupProjectionCompensation() {
     const toggle = document.getElementById('projection-boost');
     if (!toggle) return;

@@ -235,10 +235,115 @@ function setupShortcuts() {
   });
 }
 
+/**
+ * 「只显示手部骨架」。
+ *
+ * 勾选时看骨架线框，取消勾选回到摄像头原始画面。显隐规则写在 christmas.css 的
+ * html.is-skeleton-view 里，这里只负责把复选框状态同步成根节点上的类。
+ */
+function setupSkeletonView() {
+  const box = document.getElementById('skeleton');
+  if (!box) return;
+
+  const apply = () => {
+    document.documentElement.classList.toggle('is-skeleton-view', box.checked);
+  };
+  apply();
+  box.addEventListener('change', apply);
+}
+
+/**
+ * 「交换左右手标签」。
+ *
+ * hand-worker 里已经按「小窗镜像显示」的实际情况校正过一次手别，这个开关是给
+ * 摄像头本身就输出镜像画面的设备用的，勾选后再换回去。
+ *
+ * 不改 worker：worker 的实例在混淆代码里，拿不到引用。这里包一层 Worker，
+ * 在消息派发的最前面（早于原版 onmessage 注册的监听）把 handedness 里的
+ * Left/Right 互换，事件对象是同一个，原处理器读到的就是换过的值。所以勾选、
+ * 取消都即时生效，不用重开摄像头。
+ */
+function setupSwapHands() {
+  const box = document.getElementById('swap-hands');
+  if (!box || window.__shiguangSwapHandsPatched) return;
+  const NativeWorker = window.Worker;
+  if (typeof NativeWorker !== 'function') return;
+  window.__shiguangSwapHandsPatched = true;
+
+  const flip = (value, depth) => {
+    if (depth > 4 || !value || typeof value !== 'object') return value;
+    if (Array.isArray(value)) {
+      for (const item of value) flip(item, depth + 1);
+      return value;
+    }
+    for (const key of Object.keys(value)) {
+      const child = value[key];
+      if (child === 'Left') value[key] = 'Right';
+      else if (child === 'Right') value[key] = 'Left';
+      else flip(child, depth + 1);
+    }
+    return value;
+  };
+
+  window.Worker = class extends NativeWorker {
+    constructor(...args) {
+      super(...args);
+      this.addEventListener('message', (event) => {
+        if (!box.checked) return;
+        try {
+          Object.defineProperty(event, 'data', {
+            value: flip(event.data, 0),
+            configurable: true,
+          });
+        } catch (error) {
+          /* 浏览器不允许改写事件数据时保持默认校正 */
+        }
+      });
+    }
+  };
+}
+
+/**
+ * 在按钮上标出对应的快捷键。
+ *
+ * 用 data-key + CSS ::after 而不是插入子节点，是因为原版会重写部分按钮的
+ * textContent（音乐按钮的 ▶/❚❚、灯色文字），插入的子节点会被冲掉。
+ */
+const KEY_HINTS = [
+  ['[data-shape="tree"]', '1'],
+  ['[data-shape="cloud"]', '2'],
+  ['[data-shape="heart"]', '3'],
+  ['[data-shape="ring"]', '4'],
+  ['#festive-lightup', '空格'],
+  ['#festive-reset', 'R'],
+  ['#music-toggle', 'P'],
+  ['#light-toggle', 'L'],
+  ['#festive-mode', 'C'],
+  ['#festive-sound', 'Y'],
+  ['#motion', 'M'],
+  ['#start', 'G'],
+  ['#stop', 'G'],
+  ['#fullscreen', 'F'],
+  ['#media-toggle', 'D'],
+  ['#settings-toggle', 'S'],
+];
+
+function setupKeyHints() {
+  // 快捷键本身只在桌面端绑定，触屏就不标了
+  if (window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 760) return;
+  for (const [selector, key] of KEY_HINTS) {
+    const button = document.querySelector(selector);
+    if (button) button.dataset.key = key;
+  }
+}
+
 export function setupShell() {
   setupDock();
   setupFestive();
   setupGestureSwap();
   setupCaption();
+  setupSkeletonView();
+  setupSwapHands();
+  setupKeyHints();
   setupShortcuts();
 }
