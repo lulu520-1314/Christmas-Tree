@@ -351,6 +351,10 @@ export function createLayer(host, config, ui, gate) {
   });
   applyLights();
   ui.setPalette(LIGHT_PALETTES[lights.paletteIndex].id);
+  // 告诉舞台层当前灯色，让左下角频谱跟着一起换色
+  window.dispatchEvent(new CustomEvent('festive:palette', {
+    detail: { id: LIGHT_PALETTES[lights.paletteIndex].id },
+  }));
 
   // 恢复上次点亮的挂饰
   let litCount = 0;
@@ -674,6 +678,9 @@ export function createLayer(host, config, ui, gate) {
   ui.onPaletteCycle(() => {
     lights.nextPalette();
     ui.setPalette(LIGHT_PALETTES[lights.paletteIndex].id);
+    window.dispatchEvent(new CustomEvent('festive:palette', {
+      detail: { id: LIGHT_PALETTES[lights.paletteIndex].id },
+    }));
     tintAura();
     persist();
   });
