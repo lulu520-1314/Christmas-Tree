@@ -5,13 +5,13 @@
  * 拿到场景与相机后再创建氛围层（彩灯、许愿挂饰、星火与界面）。
  * 任何一步出错都只会在控制台留下一条信息，原版圣诞树照常运行。
  */
-import { resolveHost, installFrameHook } from './bridge.js';
-import { loadConfig } from './config.js';
-import { createLayer, createPointerGate } from './layer.js';
-import { createMediaPanel } from './media.js';
-import { setupShell } from './shell.js';
-import { createStage } from './stage.js';
-import { createUI } from './ui.js';
+import { resolveHost, installFrameHook } from './bridge.js?v=20261211b';
+import { loadConfig } from './config.js?v=20261211b';
+import { createLayer, createPointerGate } from './layer.js?v=20261211b';
+import { createMediaPanel } from './media.js?v=20261211b';
+import { setupShell } from './shell.js?v=20261211b';
+import { createStage } from './stage.js?v=20261211b';
+import { createUI } from './ui.js?v=20261211b';
 
 // 必须在原版程序加载之前登记指针监听（原因见 createPointerGate 的注释），所以放在最外层同步执行
 const gate = createPointerGate(document.getElementById('scene'));
