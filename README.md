@@ -4,6 +4,8 @@
 
 ![Merry Christmas 交互圣诞树](docs/images/tree.jpg)
 
+**在线体验** → https://lulu520-1314.github.io/Christmas-Tree/
+
 **纯静态站点** · 无需后端 · 无需构建 · 浏览器直接打开即可运行
 
 ---
@@ -250,11 +252,11 @@ python -m http.server 8000
 
 ## ✍️ 关于署名「@陆」
 
-页面左下角有一个很轻的署名 `@陆`，用的是和「拖动旋转 · 滚轮缩放」相同的字号与灰度，不抢视线。
+页面左下角有一个很轻的署名 `@陆`。
 
 **如果不需要，删掉一行即可**：
 
-> **注：** 打开 `index.html`，搜索 `author-mark`，删除整行
+> 打开 `index.html`，搜索 `author-mark`，删除整行
 > `<span id="author-mark" class="author-mark" title="@陆">@陆</span>` 就可以了。
 > 对应样式在 `festive.css` 里搜索 `.author-mark`（桌面与手机各一处），不删也不影响任何功能。
 > 也可以只改文字，把 `@陆` 换成你自己的名字。
@@ -276,4 +278,4 @@ python -m http.server 8000
 - 邮箱：**lulu522018@163.com**
 - 问题与建议：欢迎在仓库开 Issue
 
-如果这棵树让你想起某个人，那就把它发给 TA 吧。🎄
+**如果这棵树让你想起某个人，那就把它发给 TA 吧。🎄**
