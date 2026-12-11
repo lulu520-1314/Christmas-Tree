@@ -1,69 +1,147 @@
-Merry Christmas · 交互圣诞树
+# PolyForm Noncommercial License 1.0.0
+
+<https://polyformproject.org/licenses/noncommercial/1.0.0>
+
+## Acceptance
+
+In order to get any license under these terms, you must agree
+to them as both strict obligations and conditions to all
+your licenses.
+
+## Copyright License
+
+The licensor grants you a copyright license for the
+software to do everything you might do with the software
+that would otherwise infringe the licensor's copyright
+in it for any permitted purpose.  However, you may
+only distribute the software according to [Distribution
+License](#distribution-license) and make changes or new works
+based on the software according to [Changes and New Works
+License](#changes-and-new-works-license).
+
+## Distribution License
+
+The licensor grants you an additional copyright license
+to distribute copies of the software.  Your license
+to distribute covers distributing the software with
+changes and new works permitted by [Changes and New Works
+License](#changes-and-new-works-license).
+
+## Notices
+
+You must ensure that anyone who gets a copy of any part of
+the software from you also gets a copy of these terms or the
+URL for them above, as well as copies of any plain-text lines
+beginning with `Required Notice:` that the licensor provided
+with the software.  For example:
+
+> Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
+
+## Changes and New Works License
+
+The licensor grants you an additional copyright license to
+make changes and new works based on the software for any
+permitted purpose.
+
+## Patent License
+
+The licensor grants you a patent license for the software that
+covers patent claims the licensor can license, or becomes able
+to license, that you would infringe by using the software.
+
+## Noncommercial Purposes
+
+Any noncommercial purpose is a permitted purpose.
+
+## Personal Uses
+
+Personal use for research, experiment, and testing for
+the benefit of public knowledge, personal study, private
+entertainment, hobby projects, amateur pursuits, or religious
+observance, without any anticipated commercial application,
+is use for a permitted purpose.
+
+## Noncommercial Organizations
+
+Use by any charitable organization, educational institution,
+public research organization, public safety or health
+organization, environmental protection organization,
+or government institution is use for a permitted purpose
+regardless of the source of funding or obligations resulting
+from the funding.
+
+## Fair Use
+
+You may have "fair use" rights for the software under the
+law. These terms do not limit them.
+
+## No Other Rights
+
+These terms do not allow you to sublicense or transfer any of
+your licenses to anyone else, or prevent the licensor from
+granting licenses to anyone else.  These terms do not imply
+any other licenses.
+
+## Patent Defense
+
+If you make any written claim that the software infringes or
+contributes to infringement of any patent, your patent license
+for the software granted under these terms ends immediately. If
+your company makes such a claim, your patent license ends
+immediately for work on behalf of your company.
+
+## Violations
+
+The first time you are notified in writing that you have
+violated any of these terms, or done anything with the software
+not covered by your licenses, your licenses can nonetheless
+continue if you come into full compliance with these terms,
+and take practical steps to correct past violations, within
+32 days of receiving notice.  Otherwise, all your licenses
+end immediately.
+
+## No Liability
+
+***As far as the law allows, the software comes as is, without
+any warranty or condition, and the licensor will not be liable
+to you for any damages arising out of these terms or the use
+or nature of the software, under any kind of legal claim.***
+
+## Definitions
+
+The **licensor** is the individual or entity offering these
+terms, and the **software** is the software the licensor makes
+available under these terms.
+
+**You** refers to the individual or entity agreeing to these
+terms.
+
+**Your company** is any legal entity, sole proprietorship,
+or other kind of organization that you work for, plus all
+organizations that have control over, are under the control of,
+or are under common control with that organization.  **Control**
+means ownership of substantially all the assets of an entity,
+or the power to direct its management and policies by vote,
+contract, or otherwise.  Control can be direct or indirect.
+
+**Your licenses** are all the licenses granted to you for the
+software under these terms.
+
+**Use** means anything you do with the software requiring one
+of your licenses.
+
+---
+
+## 本项目信息
+
+Merry Christmas · 交互圣诞树（https://lulu520-1314.github.io/Christmas-Tree/）
 Copyright (c) 2026 陆 (lulu522018@163.com)
 
-本项目采用「署名—非商业性使用 4.0 国际」许可协议
-Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+本项目以 PolyForm Noncommercial License 1.0.0 授权：
+可出于任何非商业目的使用、修改与分享，包括个人学习、私人娱乐、爱好项目、
+教学与公益展示；**不得用于商业用途**。商业使用需事先取得作者书面授权。
 
-完整法律条款以官方文本为准，本文件下方为便于理解的摘要，二者冲突时以法律条款为准：
-  中文法律条款  https://creativecommons.org/licenses/by-nc/4.0/legalcode.zh-hans
-  英文法律条款  https://creativecommons.org/licenses/by-nc/4.0/legalcode.en
-  通俗说明      https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans
+第三方内容不在本许可范围内：vendor/three 为 Three.js（MIT），手势模型来自
+MediaPipe（Apache-2.0），media/ 下的三首音乐版权归原录音权利人所有。
 
-────────────────────────────────────────────────────────────
-
-一、你可以自由地
-
-  1. 复制、分发、公开传播本项目（网站、源码、截图、素材）；
-  2. 修改、改编、二次创作，并发布你的版本；
-  3. 部署到自己的域名、服务器或代码托管平台；
-  4. 用于个人学习、亲友分享、课堂教学、非营利的公益或兴趣展示。
-
-  以上行为**无需事先取得作者同意，也无需支付任何费用**。
-
-二、你必须做到
-
-  1. **署名**：保留作者署名「陆」及本项目名称，并附上本许可协议的链接；
-  2. **注明修改**：如果你的版本与原版有实质差异，请说明「基于原作品修改」；
-  3. **不加限制**：不得对他人使用本作品再附加法律条款或技术措施（DRM）加以限制；
-  4. 上述条件在转载、分发、部署时均需保留，不得移除或隐藏。
-
-三、你不得用于商业用途
-
-  「商业用途」指以获取商业利益或金钱报酬为主要目的的一切使用，包括但不限于：
-
-  1. 出售本项目或其修改版（含作为付费产品、付费会员、付费课程的一部分）；
-  2. 将本项目用于客户项目、外包交付、商业模板、素材包并收取费用；
-  3. 在商业网站、商业应用、商业活动中使用，或以广告、赞助、流量分成等方式变现；
-  4. 企业内部以营利为目的的运营、营销、展示；
-  5. 以本项目为主要卖点提供任何有偿服务。
-
-  如需商业使用，须事先取得作者的书面授权，联系方式见下方。
-
-四、第三方资源不在本许可范围内
-
-  1. `vendor/three` 为 Three.js，采用 MIT 许可证；
-  2. 手势识别模型来自 MediaPipe，采用 Apache-2.0 许可证；
-  3. `media/` 下的三首背景音乐仅作功能演示，版权归原录音权利人所有，
-     作者不对其主张任何权利，也**未获得转授权**。正式发布请替换为你拥有授权的音乐。
-
-  使用上述第三方内容时，请遵守它们各自的许可证。
-
-五、免责声明
-
-  本项目按「现状」提供，不附带任何形式的明示或默示担保，包括但不限于对适销性、
-  特定用途适用性和不侵权的担保。因使用或无法使用本项目而产生的任何直接或间接损失，
-  作者不承担责任。
-
-────────────────────────────────────────────────────────────
-
-Commercial use is NOT permitted.
-
-This work is licensed under the Creative Commons
-Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
-You may copy, share, and adapt this work for non-commercial purposes only,
-provided you give appropriate credit to the author (陆) and the project name,
-link to the license, and indicate if changes were made.
-To view a copy of this license, visit:
-  https://creativecommons.org/licenses/by-nc/4.0/
-
-For commercial licensing, contact: lulu522018@163.com
+如本中文摘要与上方英文条款有出入，以英文条款为准。
