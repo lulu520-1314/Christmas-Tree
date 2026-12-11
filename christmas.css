@@ -147,8 +147,10 @@ body:has(#photo-dialog[open]) :is(.topbar,.intro,.control-panel,.shape-dock,.sce
  width:min(var(--camera-width,200px),42vw,55vh);z-index:2;overflow:hidden;
  border:1px solid #bba27388;border-radius:10px;background:#101a14;box-shadow:0 4px 18px #0005;
 }
-#camera-inset video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;transform:scaleX(-1)}
-#camera-inset canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1);pointer-events:none}
+#camera-inset{background:radial-gradient(circle at 50% 35%,#153a2c 0%,#08160f 70%)}
+#camera-inset video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;transform:scaleX(-1);opacity:0}
+#camera-inset canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1);pointer-events:none;background:radial-gradient(circle at 50% 35%,#153a2c 0%,#08160f 70%)}
+#camera-inset::after{content:'手部骨架';position:absolute;left:6px;bottom:5px;color:#d9b972;font-size:10px;letter-spacing:1px;opacity:.7;pointer-events:none}
 #hide-camera{position:absolute;right:5px;top:5px;padding:4px 7px;font-size:11px;background:#0b1812dc}
 #creator-credit{display:block;margin-top:3px;font-size:11px;letter-spacing:.3px;color:#a6b3a3;opacity:.55;text-wrap:balance}
 html:fullscreen :is(.topbar,.intro,.control-panel,.scene-caption,.shape-dock,footer,#camera-inset,#hand-cursor),
