@@ -20,13 +20,31 @@ const MAX_AUDIO_BYTES = 60 * 1024 * 1024;
 const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const VOLUME_KEY = 'shiguang-media-volume';
 const SELECTED_KEY = 'shiguang-bgm-selected';
-/** 内置的默认背景音乐：随站点一起发布，不能删除，也不自动播放。 */
-const BUILTIN_TRACK = Object.freeze({
-  id: 'builtin-bgm',
-  name: '铃儿响叮当 · 圣诞老人',
-  builtin: true,
-  url: new URL('../media/bgm-jingle-bells.mp3', import.meta.url).href,
-});
+/**
+ * 内置曲目：随站点一起发布，都不能删除，也不自动播放。
+ * 第一首是默认曲目——用户没有主动选过别的，就播它。
+ */
+const BUILTIN_TRACKS = Object.freeze([
+  Object.freeze({
+    id: 'builtin-bgm',
+    name: '铃儿响叮当 · 圣诞老人',
+    builtin: true,
+    url: new URL('../media/bgm-jingle-bells.mp3', import.meta.url).href,
+  }),
+  Object.freeze({
+    id: 'builtin-christmas-star',
+    name: '圣诞星 · 周杰伦',
+    builtin: true,
+    url: new URL('../media/bgm-christmas-star.mp3', import.meta.url).href,
+  }),
+  Object.freeze({
+    id: 'builtin-love-fool',
+    name: '爱情废柴 · 周杰伦',
+    builtin: true,
+    url: new URL('../media/bgm-love-fool.mp3', import.meta.url).href,
+  }),
+]);
+const BUILTIN_TRACK = BUILTIN_TRACKS[0];
 
 /* ------------------------------ 本地素材仓库 ------------------------------ */
 
@@ -340,9 +358,9 @@ export function createMediaPanel({ notify } = {}) {
     paintIcons();
   }
 
-  /** 列表里永远先有内置那首，后面才是用户上传的 */
+  /** 列表里先是内置曲目（默认曲在第一），后面才是用户上传的 */
   function allTracks() {
-    return [BUILTIN_TRACK, ...tracks];
+    return [...BUILTIN_TRACKS, ...tracks];
   }
 
   function renderTracks() {
@@ -385,7 +403,7 @@ export function createMediaPanel({ notify } = {}) {
       if (track.builtin) {
         const badge = document.createElement('span');
         badge.className = 'media-badge';
-        badge.textContent = '默认';
+        badge.textContent = track.id === BUILTIN_TRACK.id ? '默认' : '内置';
         row.append(play, name, badge);
       } else {
         row.append(play, name, remove);
@@ -535,7 +553,7 @@ export function createMediaPanel({ notify } = {}) {
   }
 
   async function deleteTrack(track) {
-    if (!track || track.builtin) return; // 默认那首不允许删除
+    if (!track || track.builtin) return; // 内置曲目不允许删除
     if (playingId === track.id) stopAudio();
     if (selectedId === track.id) selectedId = BUILTIN_TRACK.id;
     await removeOne(track.id);
