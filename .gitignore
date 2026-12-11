@@ -1,0 +1,4 @@
+.wbapp_*.genie
+.workbuddy/
+.server.json
+__pycache__/
