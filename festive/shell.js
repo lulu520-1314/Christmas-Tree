@@ -163,6 +163,7 @@ const SHORTCUT_KEYS = {
   p: { target: '#music-toggle', label: '音乐' },
   l: { target: '#light-toggle', label: '灯光' },
   c: { target: '#festive-mode', label: '灯色' },
+  y: { target: '#festive-sound', label: '音效' },
   r: { target: '#festive-reset', label: '重新点亮' },
   m: { target: '#motion', label: '自转' },
   f: { target: '#fullscreen', label: '全屏欣赏' },
