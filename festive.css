@@ -44,12 +44,11 @@ body:has(#stop:not(:disabled)) #start{display:none}
 
 .media-hint-tight{margin:8px 0 6px}
 
-/* 左下角署名 */
+/* 左下角署名：与页脚「拖动旋转 · 滚轮缩放」同一套字体格式，不抢画面 */
 .author-mark{
  position:fixed;left:40px;bottom:16px;z-index:4;
- font-family:Georgia,"Songti SC",SimSun,serif;font-size:13px;letter-spacing:1.5px;
- color:#f4e2b4;opacity:.82;user-select:none;pointer-events:none;
- text-shadow:0 1px 12px #05120d,0 0 4px #05120d;
+ font-size:11px;letter-spacing:1px;line-height:1;
+ color:#839780;opacity:1;user-select:none;pointer-events:none;
 }
 
 /* 全屏欣赏：放到左侧、胶囊下方；右上只留「定制」 */
@@ -171,7 +170,7 @@ body:has(#stop:not(:disabled)) #start{display:none}
  }
  #fullscreen{position:fixed;left:16px;top:62px;min-height:32px;padding:6px 12px;font-size:12px;letter-spacing:0}
  #start{min-height:30px;padding:5px 8px;font-size:11px;letter-spacing:0;white-space:nowrap}
- .author-mark{left:16px;bottom:12px;font-size:12px;opacity:.78}
+ .author-mark{left:16px;bottom:12px;font-size:11px}
  .stage-left{display:none}
  .music-toggle{width:30px;height:30px;min-height:30px;font-size:11px}
 }
