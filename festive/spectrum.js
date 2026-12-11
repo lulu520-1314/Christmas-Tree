@@ -10,9 +10,15 @@ let analyser = null;
 let data = null;
 let attached = null;
 
+/** 手机端频谱本来就是隐藏的，不接 AnalyserNode，避免 Safari 把声音吞掉。 */
+function needsSpectrum() {
+  if (typeof window.matchMedia !== 'function') return true;
+  return !window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+}
+
 /** 把音频元素接到分析节点上（只接一次）。返回 analyser，失败返回 null。 */
 export function attachAudio(audio) {
-  if (!audio) return null;
+  if (!audio || !needsSpectrum()) return null;
   if (analyser && attached === audio) return analyser;
   if (attached) return analyser;
   try {
