@@ -51,7 +51,7 @@
 
 ## 🖱 界面与操作
 
-![控制面板](docs/images/customize.jpg)
+![主界面与定制面板](docs/images/customize.jpg)
 
 | 位置 | 控件 | 快捷键 | 作用 |
 | --- | --- | --- | --- |
