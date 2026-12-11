@@ -149,9 +149,95 @@ function setupGestureSwap() {
   });
 }
 
+/**
+ * 电脑端快捷键。
+ *
+ * 不重写任何逻辑，只去「点」页面上已有的按钮，所以按钮的选中态、文案、disabled
+ * 都跟手动点击完全一致。触屏设备和窄屏不绑定，免得和软键盘、手势冲突。
+ */
+const SHORTCUT_KEYS = {
+  1: { target: '[data-shape="tree"]', label: '圣诞树' },
+  2: { target: '[data-shape="cloud"]', label: '星光云' },
+  3: { target: '[data-shape="heart"]', label: '圣诞爱心' },
+  4: { target: '[data-shape="ring"]', label: '圣诞花环' },
+  p: { target: '#music-toggle', label: '音乐' },
+  l: { target: '#light-toggle', label: '灯光' },
+  c: { target: '#festive-mode', label: '灯色' },
+  r: { target: '#festive-reset', label: '重新点亮' },
+  m: { target: '#motion', label: '自转' },
+  f: { target: '#fullscreen', label: '全屏欣赏' },
+  d: { target: '#media-toggle', label: '定制' },
+  s: { target: '#settings-toggle', label: '画面设置' },
+};
+
+function setupShortcuts() {
+  if (window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 760) return;
+
+  const toast = document.createElement('div');
+  toast.id = 'shortcut-toast';
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toast);
+  let toastTimer = 0;
+  const flash = (text) => {
+    toast.textContent = text;
+    toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 1100);
+  };
+
+  const isField = (element) =>
+    !!element && (element.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(element.tagName));
+  const isControl = (element) =>
+    !!element && element !== document.body && element.matches('button, a[href], summary, [tabindex]');
+
+  const press = (selector) => {
+    const button = document.querySelector(selector);
+    if (!button || button.disabled) return false;
+    button.click();
+    return true;
+  };
+
+  document.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    // 正在输入或调滑杆时不抢键：事件目标和当前焦点都要看，CDP 与部分浏览器只给其中一个
+    if (isField(event.target) || isField(document.activeElement)) return;
+    // 查看照片时把方向键和 Esc 留给原版
+    if (document.getElementById('photo-dialog')?.open) return;
+
+    // 空格：自下而上点亮。焦点停在某个按钮上时交还给浏览器，别抢掉按钮自身的激活
+    if (event.code === 'Space') {
+      if (isControl(document.activeElement)) return;
+      event.preventDefault();
+      if (press('#festive-lightup')) flash('点亮 · 自下而上');
+      return;
+    }
+
+    if (isControl(document.activeElement)) return;
+
+    // G：手势开关，按当前状态在「开启」「关闭」之间切
+    if (event.key === 'g' || event.key === 'G') {
+      const stop = document.getElementById('stop');
+      if (stop && !stop.disabled) {
+        stop.click();
+        flash('手势 · 关闭');
+      } else if (press('#start')) {
+        flash('手势 · 开启');
+      }
+      return;
+    }
+
+    const item = SHORTCUT_KEYS[event.key.toLowerCase()];
+    if (!item) return;
+    event.preventDefault();
+    if (press(item.target)) flash(item.label);
+  });
+}
+
 export function setupShell() {
   setupDock();
   setupFestive();
   setupGestureSwap();
   setupCaption();
+  setupShortcuts();
 }

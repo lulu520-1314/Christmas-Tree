@@ -27,6 +27,7 @@
  <label><input id="show-camera" type="checkbox" checked> 显示摄像头小窗</label>
  <label for="camera-scale">小窗大小</label>
  <input id="camera-scale" type="range" min="120" max="360" step="10" value="200">
+ <label><input id="projection-boost" type="checkbox"> 投影补偿（投墙时开启）</label>
 </div>
 <details id="photo-order-settings"><summary>照片顺序</summary>
  <p class="subtle">为照片选择新位置。调整后，下次捏合从第 1 张开始。</p>
@@ -51,7 +52,7 @@
  </fieldset>
  <button type="reset" class="quiet">恢复默认</button>
 </form></details>
-<details class="input-help"><summary>鼠标与键盘</summary><p>拖动旋转，滚轮缩放。点击照片球或缩略图查看，方向键翻页，Esc 关闭。底部可切换形态、暂停自转和调整画质。</p></details>
+<details class="input-help"><summary>鼠标与键盘</summary><p>拖动旋转，滚轮缩放。点击照片球或缩略图查看，方向键翻页，Esc 关闭。底部可切换形态、暂停自转和调整画质。</p><p class="subtle" id="shortcut-list">电脑端快捷键：1–4 切换形态 · 空格 自下而上点亮 · R 重新点亮 · P 音乐 · L 灯光 · C 灯色 · M 暂停自转 · G 手势 · F 全屏 · D 定制 · S 画面设置</p></details>
 <div class="camera-row"><select id="camera" aria-label="视频输入"><option value="">自动选择摄像头</option></select></div><div id="status" role="status"></div><details><summary>手势识别设置 <span id="gesture">等待手势</span></summary><div class="diagnostics"><span id="device">未连接</span><span id="fps">— 次 / 秒</span></div><div class="checks"><label><input id="swap-hands" type="checkbox">交换左右手标签</label><label><input id="skeleton" type="checkbox" checked>只显示手部骨架</label></div><label class="threshold-label" for="threshold">捏合灵敏度 <output id="threshold-value">0.28</output></label><input id="threshold" type="range" min="0.15" max="0.5" step="0.01" value="0.28"><span class="subtle">指尖距离 / 掌宽：<span id="ratio">—</span></span><div hidden id="meter"></div><p id="hint" class="subtle">双手均可入画</p></details></div></section>
 <aside id="camera-inset" hidden aria-label="摄像头预览">
  <video id="video" muted playsinline></video>

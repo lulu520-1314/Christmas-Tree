@@ -363,3 +363,11 @@ body:has(.shape-dock.is-collapsed) .scene-caption{display:none}
  #festive-ui.is-collapsed{padding:4px}
  #festive-ui button.festive-toggle{width:28px;height:28px;font-size:14px}
 }
+
+/* 投影补偿：画面提亮时把页面底色压到近黑，抵消投影仪的黑位发灰 */
+html.is-projection{background:#020906}
+
+/* 快捷键反馈：按一下闪一下，不占布局，全屏时也能看见 */
+#shortcut-toast{position:fixed;left:50%;bottom:152px;transform:translate(-50%,6px);padding:7px 16px;border-radius:999px;background:#0d1e16e8;border:1px solid #82785165;color:#eadab6;font-size:12px;letter-spacing:1px;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:55}
+#shortcut-toast.is-visible{opacity:1;transform:translate(-50%,0)}
+html:fullscreen #shortcut-toast{bottom:36px}

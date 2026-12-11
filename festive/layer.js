@@ -64,6 +64,45 @@ export function createLayer(host, config, ui, gate) {
   let showStartAt = 0;
   // 原版的曝光值，扫亮时先压暗再恢复
   const baseExposure = renderer.toneMappingExposure || 0.85;
+  // 投影补偿：投影仪黑位发灰，开启后整体提亮一档，并压深页面底色（底色规则见 festive.css）
+  const PROJECTION_GAIN = 1.3;
+  let exposureGain = 1;
+
+  /** 把补偿倍数落到渲染器上。正在扫亮动画时先不动，动画结束会自己回到 base * gain。 */
+  function applyExposureGain() {
+    if (showStartAt === 0) renderer.toneMappingExposure = baseExposure * exposureGain;
+    document.documentElement.classList.toggle('is-projection', exposureGain > 1);
+  }
+
+  /** 投影补偿开关。默认关闭，记在本机，不影响平时的观感。 */
+  function setupProjectionCompensation() {
+    const toggle = document.getElementById('projection-boost');
+    if (!toggle) return;
+    const KEY = 'shiguang-projection-boost';
+    let enabled = false;
+    try {
+      enabled = localStorage.getItem(KEY) === '1';
+    } catch (error) {
+      enabled = false;
+    }
+    const sync = () => {
+      exposureGain = enabled ? PROJECTION_GAIN : 1;
+      toggle.checked = enabled;
+      applyExposureGain();
+    };
+    sync();
+    toggle.addEventListener('change', () => {
+      enabled = toggle.checked;
+      try {
+        localStorage.setItem(KEY, enabled ? '1' : '0');
+      } catch (error) {
+        /* 隐私模式下写不进去，本次仍然生效 */
+      }
+      sync();
+    });
+  }
+
+  setupProjectionCompensation();
 
   const root = new THREE.Group();
   root.name = 'festive-layer';
@@ -726,17 +765,17 @@ export function createLayer(host, config, ui, gate) {
         const dark = 0.35;
         const sweep = 2.3;
         if (elapsed < dark) {
-          renderer.toneMappingExposure = baseExposure * 0.16;
+          renderer.toneMappingExposure = baseExposure * exposureGain * 0.16;
         } else {
           const ratio = Math.min(1, (elapsed - dark) / sweep);
-          renderer.toneMappingExposure = baseExposure * (0.16 + 0.84 * Math.pow(ratio, 0.7));
+          renderer.toneMappingExposure = baseExposure * exposureGain * (0.16 + 0.84 * Math.pow(ratio, 0.7));
           if (ratio >= 1) {
-            renderer.toneMappingExposure = baseExposure;
+            renderer.toneMappingExposure = baseExposure * exposureGain;
             showStartAt = 0;
           }
         }
-      } else if (renderer.toneMappingExposure !== baseExposure) {
-        renderer.toneMappingExposure = baseExposure;
+      } else if (renderer.toneMappingExposure !== baseExposure * exposureGain) {
+        renderer.toneMappingExposure = baseExposure * exposureGain;
       }
 
       if (shapeName() === 'heart') spreadHeartPhotos();
