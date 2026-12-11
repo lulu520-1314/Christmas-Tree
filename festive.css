@@ -64,9 +64,9 @@ body:has(#stop:not(:disabled)) #start{display:none}
 }
 .music-toggle:hover{border-color:#e6c684;background:#bca16426;color:#fff0c9}
 .music-toggle.is-playing{border-color:#dfc18b;background:#bca16433;color:#ffe9b0}
-#media-toggle{min-height:38px;padding:9px 18px;border-radius:999px;background:#0d1e16d9;border:1px solid #82785165;color:#eadab6;font-size:14px;letter-spacing:1px}
-#media-toggle:hover{border-color:#d9b972;background:#bca16422;color:#f3d79b}
-#media-toggle[aria-expanded=true]{border-color:#c5a66e;color:#f2d598}
+#media-toggle{min-height:38px;padding:9px 18px;border-radius:999px;background:linear-gradient(180deg,#f4daa3 0%,#dfc18b 100%);border:1px solid #f7e7bb;color:#14251c;font-size:14px;font-weight:600;letter-spacing:1px;box-shadow:0 2px 10px #d9b9723d}
+#media-toggle:hover{border-color:#fff6dc;background:linear-gradient(180deg,#fbeac0 0%,#e8cf9f 100%);color:#0f1d16}
+#media-toggle[aria-expanded=true]{border-color:#fff6dc;background:linear-gradient(180deg,#fbeac0 0%,#e8cf9f 100%);color:#0f1d16;box-shadow:0 2px 14px #d9b97255}
 
 /* 设置栏：右侧抽屉，照片与音乐都收在这里，主画面保持干净 */
 .media-scrim{position:fixed;inset:0;z-index:38;background:#02100a8c;backdrop-filter:blur(3px);opacity:0;transition:opacity .3s ease}
